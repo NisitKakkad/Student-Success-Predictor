@@ -1,4 +1,4 @@
-# 🎓 Student Success Predictor
+# Student Success Predictor
 
 A beginner machine learning project that predicts whether a student will **pass or fail** using logistic regression.
 
