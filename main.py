@@ -66,3 +66,45 @@ model.fit(X_train, y_train)
 
 y_pred = model.predict(X_test)
 
+## Model Evaluation and User Input
+
+print("Classification Report")
+print(classification_report(y_test, y_pred))
+
+conf_matrix = confusion_matrix(y_test, y_pred)
+
+plt.figure(figsize=(6,4))
+sns.heatmap(conf_matrix, annot=True, fmt="d", cmap="Blues",
+            xticklabels=["Fail", "Pass"], yticklabels=["Fail", "Pass"])
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix")
+plt.tight_layout()
+plt.show()
+
+print("---Predict Your Result---")
+
+try:
+    study_hours = float(input("Enter Your Study Hours: "))
+    attendance = float(input("Enter Your Attendance: "))
+    past_scores = float(input("Enter Your Past Scores: "))
+    sleep_hours = float(input("Enter Your Sleep Hours: "))
+
+    user_input_df = pd.DataFrame([{
+        'StudyHours' : study_hours,
+        'Attendance' : attendance,
+        'PastScore' : past_scores,
+        'SleepHours' : sleep_hours
+    }])
+
+    user_input_scaled = scaler.transform(user_input_df)
+
+    prediction = model.predict(user_input_scaled)[0]
+
+    result = "Pass" if prediction == 1 else "Fail"
+
+    print(f"Prediction based on input: {result}")
+
+except Exception as e:
+    print("An Error Occured", e)
