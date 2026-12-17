@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import joblib
 import seaborn as sns
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 from sklearn.model_selection import train_test_split
@@ -64,6 +65,13 @@ model = LogisticRegression()
 
 model.fit(X_train, y_train)
 
+joblib.dump({
+    "model": model,
+    "scaler": scaler
+}, "student_success_predictor.joblib")
+
+print("Model saved successfully!")
+
 y_pred = model.predict(X_test)
 
 ## Model Evaluation and User Input
@@ -107,4 +115,5 @@ try:
     print(f"Prediction based on input: {result}")
 
 except Exception as e:
-    print("An Error Occured", e)
+    print("An Error Occurred", e)
+
